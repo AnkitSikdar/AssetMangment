@@ -1,0 +1,68 @@
+<%- include('../layouts/header') %>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-lg p-4 border-0 rounded-4 animate__animated animate__fadeIn" style="width: 460px;">
+
+    <!-- Brand Header -->
+    <div class="text-center mb-3">
+      <img src="https://res.cloudinary.com/darzwevae/image/upload/v1762887380/placerly-logo_u14mje.png" alt="Placerly Logo" width="70" height="70" class="mb-2 rounded-circle shadow-sm">
+      <h4 class="fw-bold text-primary mb-1">Placerly</h4>
+      <p class="text-muted small fst-italic">Simplify Your Digital Legacy</p>
+    </div>
+
+    <div id="registerMsg" class="mt-2"></div>
+
+    <form id="registerForm">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>First Name</label>
+          <input type="text" name="firstName" class="form-control rounded-3" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Last Name</label>
+          <input type="text" name="lastName" class="form-control rounded-3" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Email Address</label>
+        <input type="email" name="email" class="form-control rounded-3" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Contact Number</label>
+        <input type="text" name="phone" class="form-control rounded-3">
+      </div>
+
+      <div class="mb-3">
+        <label>Country</label>
+        <input type="text" name="country" value="India" class="form-control rounded-3">
+      </div>
+
+      <div class="mb-3">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control rounded-3" required minlength="6">
+      </div>
+
+      <div class="mb-3">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" class="form-control rounded-3" required minlength="6">
+      </div>
+
+      <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" id="terms" name="acceptedTerms" value="true" required>
+        <label class="form-check-label small" for="terms">
+          I agree to the <a href="#">Terms & Conditions</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 rounded-3 py-2 btn-glow">Continue</button>
+    </form>
+
+    <div class="text-center mt-4 small">
+      <a href="/login" class="text-decoration-none text-primary fw-semibold">Already have an account? Login</a>
+    </div>
+  </div>
+</div>
+
+<%- include('../layouts/footer') %>

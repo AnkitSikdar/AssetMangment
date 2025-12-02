@@ -1,0 +1,10 @@
+<%- include('./layouts/header') %>
+<div class="container py-5">
+  <h2 class="fw-bold text-primary mb-3"><%= blog.title %></h2>
+  <img src="<%= blog.coverImage || 'https://via.placeholder.com/800x400' %>" class="img-fluid rounded mb-4">
+  <p class="text-muted"><%= blog.subject %></p>
+  <div><%- blog.content %></div>
+  <hr>
+  <a href="/blogs" class="btn btn-outline-secondary">⬅ Back to Blogs</a>
+</div>
+<%- include('./layouts/footer') %>

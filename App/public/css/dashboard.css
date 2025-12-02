@@ -1,0 +1,74 @@
+body {
+  background: #f8fafc;
+}
+
+.sidebar {
+  min-height: 100vh;
+}
+
+.nav-link {
+  color: #333;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.nav-link.active, .nav-link:hover {
+  background-color: #007bff;
+  color: #fff !important;
+}
+
+.table th {
+  background-color: #f1f5f9;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.btn-action {
+  margin-right: 6px;
+}
+#suggestionList {
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 0 0 8px 8px;
+}
+#suggestionList .list-group-item:hover {
+  background-color: #007bff;
+  color: white;
+}
+.list-group-item:hover {
+  background-color: #007bff !important;
+  color: white !important;
+  cursor: pointer;
+}
+.inst-suggest li:hover {
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+/* 🔵 Avatar glow animation */
+@keyframes avatarGlow {
+  0% { box-shadow: 0 0 0 0 rgba(0,123,255,0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(0,123,255,0); }
+}
+#profileAvatar.updated {
+  animation: avatarGlow 0.6s ease-out;
+}
+
+/* 🖼️ Modal preview styling */
+#avatarPreview {
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+#avatarPreview:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+}
+#adminChart {
+  min-height: 350px !important;
+  max-height: 400px;
+  display: block !important;
+}

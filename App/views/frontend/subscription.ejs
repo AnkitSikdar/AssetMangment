@@ -1,0 +1,76 @@
+<%- include('./layouts/header') %>
+
+<div class="container py-5">
+  <h2 class="fw-bold text-center mb-4">Choose Your Subscription Plan</h2>
+
+  <div class="row g-4">
+
+    <% plans.forEach(p => { %>
+    <div class="col-md-4">
+      <div class="card shadow-sm p-4">
+        <h4 class="fw-bold"><%= p.name %></h4>
+        <p class="text-muted"><%= p.description %></p>
+        <h3 class="fw-bold text-success">₹<%= p.price %></h3>
+        <p><%= p.duration %></p>
+
+        <button class="btn btn-primary w-100 payBtn"
+                data-id="<%= p._id %>"
+                data-amount="<%= p.price %>">
+          Subscribe Now
+        </button>
+      </div>
+    </div>
+    <% }) %>
+
+  </div>
+</div>
+
+<!-- Razorpay Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.querySelectorAll('.payBtn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+
+    const planId = btn.dataset.id;
+
+    const res = await fetch('/api/subscriptions/create-order', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': "Bearer " + localStorage.getItem("accessToken")
+      },
+      body: JSON.stringify({ planId })
+    });
+
+    const data = await res.json();
+
+    const options = {
+      key: data.key,
+      amount: data.amount * 100,
+      currency: "INR",
+      name: "Placerly",
+      description: "Subscription Payment",
+      order_id: data.orderId,
+
+      handler: async function (response) {
+        await fetch('/api/subscriptions/verify-payment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': "Bearer " + localStorage.getItem("accessToken")
+          },
+          body: JSON.stringify(response)
+        });
+
+        window.location.href = "/dashboard?payment=success";
+      }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+  });
+});
+</script>
+
+<%- include('./layouts/footer') %>

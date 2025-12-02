@@ -1,0 +1,88 @@
+<%- include('./layouts/header') %>
+<link rel="stylesheet" href="/css/dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar border-end p-3">
+      <div class="text-center mb-4">
+        <img src="https://res.cloudinary.com/darzwevae/image/upload/v1762887380/placerly-logo_u14mje.png" alt="Placerly" width="140">
+      </div>
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <button class="btn w-100 text-start nav-link active" data-section="overview">Overview</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn w-100 text-start nav-link" data-section="assets">Assets</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn w-100 text-start nav-link" data-section="debts">Debts</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn w-100 text-start nav-link" data-section="insurances">Insurances</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn w-100 text-start nav-link" data-section="utilities">Utilities</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn w-100 text-start nav-link" data-section="transition">Transition</button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+      <!-- Top Bar -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-primary m-0">Dashboard</h3>
+<div class="dropdown">
+  <button
+    class="btn btn-light border-0 d-flex align-items-center shadow-sm px-2"
+    type="button"
+    id="profileDropdown"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    style="border-radius: 30px;"
+  >
+    <div class="position-relative me-2">
+      <img
+        id="profileAvatar"
+        src="/images/default-avatar.png"
+        class="rounded-circle border border-primary shadow-sm"
+        width="40"
+        height="40"
+        alt="Profile"
+        style="object-fit: cover;"
+      />
+    </div>
+    <span id="profileName" class="fw-semibold text-dark me-1">My Profile</span>
+    <i class="bi bi-caret-down-fill text-muted small"></i>
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+    <li><a class="dropdown-item" href="#" id="btnUpdateProfile">👤 Update Profile</a></li>
+    <li><a class="dropdown-item" href="#" id="btnChangePassword">🔒 Change Password</a></li>
+    <li><a class="dropdown-item" href="#" id="btnHelpSupport">💬 Help & Support</a></li>
+    <li><hr class="dropdown-divider" /></li>
+    <li><a class="dropdown-item text-danger" href="#" id="btnLogout">🚪 Log Out</a></li>
+  </ul>
+</div>
+      </div>
+
+      <!-- Dashboard Content Area -->
+      <div id="dashboard-content">
+        <div class="text-center text-muted py-5">
+          <div class="spinner-border text-primary" id="loader" style="display:none;"></div>
+          <p>Select a section to begin.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Dynamic Modal Container -->
+<div id="modalArea"></div>
+
+<%- include('./layouts/footer') %>
+<script src="/js/dashboard.js"></script>

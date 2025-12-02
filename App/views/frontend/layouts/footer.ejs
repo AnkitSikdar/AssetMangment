@@ -1,0 +1,54 @@
+<footer class="bg-white border-top mt-5 py-4">
+  <div class="container text-center">
+
+    <!-- Footer Links -->
+    <div class="mb-3">
+      <a href="/about" class="footer-link me-3">About Us</a>
+      <a href="/support" class="footer-link me-3">Support</a>
+      <a href="/faqs" class="footer-link me-3">FAQs</a>
+      <a href="/blogs" class="footer-link me-3">Blogs</a>
+    </div>
+
+    <!-- Policies -->
+    <div class="mb-3">
+      <a href="/terms" class="footer-link me-3">Terms</a>
+      <a href="/privacy-policy" class="footer-link me-3">Privacy</a>
+      <a href="/data-policy" class="footer-link me-3">Data Policy</a>
+    </div>
+
+    <!-- Copyright -->
+    <p class="text-muted small mb-0">
+      © <%= new Date().getFullYear() %> Placerly — All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Page-Specific JS -->
+<% if (title.includes('Login')) { %>
+  <script src="/js/login.js"></script>
+<% } else if (title.includes('Register')) { %>
+  <script src="/js/register.js"></script>
+<% } else if (title.includes('Forgot Password')) { %>
+  <script src="/js/forgot.js"></script>
+<% } else if (title.includes('Reset Password')) { %>
+  <script src="/js/reset.js"></script>
+<% } %>
+
+</body>
+</html>
+
+<style>
+  .footer-link {
+    text-decoration: none;
+    color: #6c757d;
+    font-size: 0.9rem;
+    transition: 0.2s ease;
+  }
+  .footer-link:hover {
+    color: #0d6efd;
+  }
+</style>
